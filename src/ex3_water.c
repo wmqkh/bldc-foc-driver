@@ -27,8 +27,6 @@ int main(void)
 		Delay_ms(500);
 		GPIO_Write(GPIOC,0x0020);
 		Delay_ms(500);
-		GPIO_Write(GPIOC,0x0030);
-		Delay_ms(500);
 		GPIO_Write(GPIOC,0x0040);
 		Delay_ms(500);
 		GPIO_Write(GPIOC,0x0080);

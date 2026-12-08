@@ -6,8 +6,7 @@
 int main(void)
 {
 	Serial_Init();
-	
-	Serial_SendByte(0x37);
+	printf("hello\r\n");
 	
 	while (1)
 	{

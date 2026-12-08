@@ -92,4 +92,16 @@ Key_GetNum函数通过GPIO_ReadInputDataBit读取两个开关的输入并返回�
 
 LED_Turn再根据返回值控制两个灯的亮灭
 
+## 例程索引（01 → 08）
 
+| 例程 | 一句话现象 |
+|---|---|
+| `00_printf_hello` | 串口打印 hello（fputc 重定向后 printf 走串口） |
+| `01_led_on` | 上电后 LED 常亮 |
+| `02_blink` | LED 500 ms 翻转一次，持续闪烁 |
+| `03_water` | 8 个 LED 依次点亮，形成流水灯 |
+| `04_key_led` | 按键 1 开灯、按键 2 关灯（模块化：LED.c / key.c） |
+| `05_timer` | 定时器中断每 1 s 触发一次，计数在 OLED 上递增 |
+| `06_pwm` | TIM3_CH1 输出 1 kHz、50% 占空比，LED 亮度可调 |
+| `07_uart` | 串口发送：printf / SendString 打印到串口助手 |
+| `08_serial_interrupt` | 串口中断接收：收一个字符回显一个；串口命令控制 PWM——发 `1` 全亮、`0` 全灭、`5` 半亮（预期现象，待上板实测） |

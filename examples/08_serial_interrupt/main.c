@@ -16,6 +16,7 @@ int main(void)
 		if(Serial_GetRxFlag() == 1)
 		{
 			RxData = Serial_GetRxData();
+			Serial_SendByte(RxData);
 		}
 		if(RxData == '1')
 		{

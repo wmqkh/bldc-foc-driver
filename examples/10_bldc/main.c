@@ -2,11 +2,14 @@
 #include "Delay.h"
 #include "OLED.h"
 #include "BLDC.h"
+#include "Commutation.h"
 
 int main(void)
 {
 	
-	BLDC_Init();
+    BLDC_Init();             
+    StepTimer_Init();         
+    Commutation_Apply(0);     
 	
 	while (1)
 	{

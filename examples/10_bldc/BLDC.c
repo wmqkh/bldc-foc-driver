@@ -10,12 +10,12 @@ void BLDC_Init(void) //初始化电机控制程序的定时器及IO
 	//配置GPIO
 	GPIO_InitTypeDef GPIO_InitStructure;
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;  //复用推挽输出，把PWM的数据传输出去
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_8;  //PA8对应PWM1_CH1
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_8 | GPIO_Pin_9 | GPIO_Pin_10;  //PA8对应PWM1_CH1
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
 	
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;  //复用推挽输出，把PWM的数据传输出去
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_13;    //PB13对应PWM1_CH1N
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_13 | GPIO_Pin_14 | GPIO_Pin_15;    //PB13对应PWM1_CH1N
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 	GPIO_Init(GPIOB, &GPIO_InitStructure);
 	
@@ -42,6 +42,8 @@ void BLDC_Init(void) //初始化电机控制程序的定时器及IO
 	TIM_OCInitStructure.TIM_OCIdleState  = TIM_OCIdleState_Reset;  // 空闲状态：总闸关了以后，CH1 停在低电平（安全停机）
     TIM_OCInitStructure.TIM_OCNIdleState = TIM_OCNIdleState_Reset; // 空闲状态：总闸关了以后，CH1N 也停在低电平
 	TIM_OC1Init(TIM1, &TIM_OCInitStructure);
+	TIM_OC2Init(TIM1, &TIM_OCInitStructure);
+	TIM_OC3Init(TIM1, &TIM_OCInitStructure);
 	
 	//配置TIM1死区和刹车
 	TIM_BDTRInitTypeDef TIM_BDTRInitStructure;  //声明TIM死区结构体
@@ -54,6 +56,7 @@ void BLDC_Init(void) //初始化电机控制程序的定时器及IO
     TIM_BDTRInitStructure.TIM_BreakPolarity   = TIM_BreakPolarity_High;     // BKP（刹车信号极性（高有效/低有效））：刹车信号高电平有效，BKE 关着时这一项不起作用
     TIM_BDTRInitStructure.TIM_AutomaticOutput = TIM_AutomaticOutput_Disable;// AOE（自动输出使能）：刹车后自动恢复输出，Disable = 出事后必须我们手动重开 MOE
     TIM_BDTRConfig(TIM1, &TIM_BDTRInitStructure);
+	
 	
 	TIM_CtrlPWMOutputs(TIM1, ENABLE);
 	//启动定时器

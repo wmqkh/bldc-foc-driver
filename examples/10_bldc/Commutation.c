@@ -1,6 +1,9 @@
 #include "stm32f10x.h"                  // Device header
 #include "Commutation.h"
 
+volatile uint16_t DUTY = 25;
+volatile uint16_t ARR = 100;
+
 static const int8_t PhaseTable[6][3] =
 {
     /*  A    B     C        导通 */
@@ -22,7 +25,7 @@ void Phase_Set(uint8_t phase, int8_t dir)   //phase 选哪一相，dir 是表里
        {
            TIM_CCxCmd(TIM1, TIM_Channel_1, TIM_CCx_Enable);  //CC1E通道1输出使能：打开上管那一路
            TIM_CCxNCmd(TIM1, TIM_Channel_1, TIM_CCxN_Disable); //CC1NE通道1互补输出使能：关掉下管那一路
-           TIM_SetCompare1(TIM1, 25);              //CCR1比较值：填 DUTY（占空比），上管按 50% 斩波
+           TIM_SetCompare1(TIM1, DUTY);              //CCR1比较值：填 DUTY（占空比），上管按 50% 斩波
        }
 	   else if(dir == -1)   //这相接负
 	   {
@@ -43,7 +46,7 @@ void Phase_Set(uint8_t phase, int8_t dir)   //phase 选哪一相，dir 是表里
        {
            TIM_CCxCmd(TIM1, TIM_Channel_2, TIM_CCx_Enable);  
            TIM_CCxNCmd(TIM1, TIM_Channel_2, TIM_CCxN_Disable); 
-           TIM_SetCompare2(TIM1, 25);             
+           TIM_SetCompare2(TIM1, DUTY);             
        }
 	   else if(dir == -1)
 	   {
@@ -64,7 +67,7 @@ void Phase_Set(uint8_t phase, int8_t dir)   //phase 选哪一相，dir 是表里
        {
            TIM_CCxCmd(TIM1, TIM_Channel_3, TIM_CCx_Enable);  
            TIM_CCxNCmd(TIM1, TIM_Channel_3, TIM_CCxN_Disable); 
-           TIM_SetCompare3(TIM1, 25);           
+           TIM_SetCompare3(TIM1, DUTY);           
        }
 	   else if(dir == -1)
 	   {
@@ -104,7 +107,7 @@ void StepTimer_Init(void)
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure; //声明TIM时基单元结构体
 	TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;//CKD时钟分频：只给死区时间和输入滤波用，不影响计数频率，DIV1 就是不分频
 	TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Up;//// DIR/CMS计数模式：计数器往上数（边沿对齐）还是上下数（中央对齐），PWM 用向上计数
-	TIM_TimeBaseInitStructure.TIM_Period =  100 - 1;//ARR自动重装器：计数器从 0 数到 ARR 就归零重来，这一个来回就是一个 PWM 周期
+	TIM_TimeBaseInitStructure.TIM_Period =  ARR - 1;//ARR自动重装器：计数器从 0 数到 ARR 就归零重来，这一个来回就是一个 PWM 周期
 	TIM_TimeBaseInitStructure.TIM_Prescaler = 7200 - 1;  //PSC预分频器：把 72MHz 除以 (PSC+1)，得到计数器真正用来计数的时钟
 	TIM_TimeBaseInitStructure.TIM_RepetitionCounter = 0;  //RCR重复计数器：溢出几次才产生一次更新事件，0 = 每溢出一次就更新一次
 	TIM_TimeBaseInit(TIM2, &TIM_TimeBaseInitStructure);

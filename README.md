@@ -74,6 +74,7 @@
 
 
 完整规则见 [docs/structure.md](docs/structure.md)。
+**每一项的实测记录（读数/现象/踩过的坑）在 [docs/verification.md](docs/verification.md)。**
 
 
 
